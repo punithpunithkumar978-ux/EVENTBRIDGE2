@@ -1,0 +1,6 @@
+{
+  "name": "EVENTBRIDGE",
+  "description": "THE PEOPLE BEHIND EVERY GREAT EVENT. Event discovery, recruitment, and talent networking platform connecting individuals and organizations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

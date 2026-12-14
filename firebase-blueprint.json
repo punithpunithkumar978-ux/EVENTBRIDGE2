@@ -1,0 +1,388 @@
+{
+  "entities": {
+    "AccountRegistry": {
+      "title": "AccountRegistry",
+      "description": "Immutable account track binding separating individual and organization privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountType": { "type": "string", "enum": ["individual", "organization"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "accountType", "createdAt"]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public non-PII profile for an individual participant or talent contributor.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountType": { "type": "string", "enum": ["individual"] },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "headline": { "type": "string", "maxLength": 140 },
+        "bio": { "type": "string", "maxLength": 1200 },
+        "photoUrl": { "type": "string", "maxLength": 600 },
+        "college": { "type": "string", "maxLength": 120 },
+        "course": { "type": "string", "maxLength": 120 },
+        "year": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 100 },
+        "skills": { "type": "array", "description": "Up to 20 skill tags." },
+        "interests": { "type": "array", "description": "Up to 15 interest tags." },
+        "preferredRoles": { "type": "array", "description": "Up to 10 preferred roles." },
+        "preferredCategories": { "type": "array", "description": "Up to 6 categories." },
+        "experience": { "type": "string", "maxLength": 1200 },
+        "portfolioUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "availability": { "type": "string", "enum": ["Available", "Open to Invites", "Busy"] },
+        "visibility": { "type": "object" },
+        "directoryListed": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "accountType", "displayName", "location", "availability", "visibility", "directoryListed", "suspended", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII and saved items isolated to the owning user and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "savedEventIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "savedEventIds", "updatedAt"]
+    },
+    "OrganizationProfile": {
+      "title": "OrganizationProfile",
+      "description": "Public profile for an event hosting organization.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["Company", "Startup", "College", "University", "Club", "NGO", "Community", "Event Management Company", "Other"] },
+        "description": { "type": "string", "maxLength": 1600 },
+        "website": { "type": "string", "maxLength": 300 },
+        "logoUrl": { "type": "string", "maxLength": 600 },
+        "location": { "type": "string", "maxLength": 120 },
+        "publicContactEmail": { "type": "string", "maxLength": 160 },
+        "verified": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "name", "type", "location", "verified", "suspended", "createdAt", "updatedAt"]
+    },
+    "OrganizationPrivateInfo": {
+      "title": "OrganizationPrivateInfo",
+      "description": "Private organizer contact details restricted to owner and admins.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "contactEmail", "updatedAt"]
+    },
+    "EventItem": {
+      "title": "EventItem",
+      "description": "Event listing published or drafted by an organization.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "organizationType": { "type": "string", "maxLength": 60 },
+        "organizationVerified": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "coverImageUrl": { "type": "string", "maxLength": 600 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "category": { "type": "string", "enum": ["College Events", "Startup Events", "Hackathons", "Workshops", "Conferences", "Volunteer Opportunities"] },
+        "location": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "format": { "type": "string", "enum": ["online", "offline", "hybrid"] },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "registrationDeadline": { "type": "string", "maxLength": 40 },
+        "eligibility": { "type": "string", "maxLength": 300 },
+        "requiredSkills": { "type": "array" },
+        "totalOpenings": { "type": "number" },
+        "registrationOpen": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published", "closed", "removed"] },
+        "rolesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerUid", "organizationName", "title", "description", "category", "location", "format", "startDate", "registrationDeadline", "registrationOpen", "status", "createdAt", "updatedAt"]
+    },
+    "EventRole": {
+      "title": "EventRole",
+      "description": "Team role opening attached to an event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventStatus": { "type": "string", "enum": ["draft", "published", "closed", "removed"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "responsibilities": { "type": "array" },
+        "requiredSkills": { "type": "array" },
+        "openings": { "type": "number" },
+        "filledCount": { "type": "number" },
+        "applicationDeadline": { "type": "string", "maxLength": 40 },
+        "eligibility": { "type": "string", "maxLength": 300 },
+        "questions": { "type": "array" },
+        "isCustom": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "eventId", "organizationId", "ownerUid", "eventStatus", "title", "openings", "filledCount", "isCustom", "createdAt", "updatedAt"]
+    },
+    "AttendeeRegistration": {
+      "title": "AttendeeRegistration",
+      "description": "Attendee ticket/registration separated from team recruitment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Confirmed", "Cancelled"] },
+        "registeredAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "eventId", "eventTitle", "organizationId", "ownerUid", "userId", "userName", "status", "registeredAt", "updatedAt"]
+    },
+    "RoleApplication": {
+      "title": "RoleApplication",
+      "description": "Individual application for a specific event-team role.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "roleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roleTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "answers": { "type": "object" },
+        "note": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["Pending", "Under Review", "Shortlisted", "Accepted", "Rejected", "Withdrawn"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "eventId", "eventTitle", "roleId", "roleTitle", "organizationId", "ownerUid", "applicantUid", "applicantName", "status", "createdAt", "updatedAt"]
+    },
+    "Invitation": {
+      "title": "Invitation",
+      "description": "Direct invitation sent by an organization to an individual.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "eventTitle": { "type": "string", "maxLength": 140 },
+        "roleTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "message": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Declined", "Expired"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerUid", "organizationName", "recipientUid", "recipientName", "roleTitle", "status", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Two-participant conversation thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantIds": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "contextType": { "type": "string", "enum": ["application", "invitation", "event", "direct"] },
+        "contextTitle": { "type": "string", "maxLength": 140 },
+        "lastMessageText": { "type": "string", "maxLength": 500 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantIds", "participantNames", "contextType", "lastMessageAt", "unreadBy", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat message scoped inside a conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "senderUid", "senderName", "text", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User-scoped notification item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["application_new", "application_status", "invitation", "registration", "event_update", "message", "team_acceptance", "deadline"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "read": { "type": "boolean" },
+        "linkRoute": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientUid", "actorUid", "type", "title", "body", "read", "createdAt"]
+    },
+    "EventTeam": {
+      "title": "EventTeam",
+      "description": "Assembled team roster for a specific event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUids": { "type": "array" },
+        "members": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "eventId", "organizationId", "ownerUid", "memberUids", "members", "updatedAt"]
+    },
+    "ReportItem": {
+      "title": "ReportItem",
+      "description": "Moderation report submitted by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["event", "user", "organization"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetLabel": { "type": "string", "maxLength": 140 },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "status": { "type": "string", "enum": ["Open", "Reviewed", "Dismissed", "Actioned"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterUid", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "Organization verification request reviewed exclusively by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "officialDomain": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "reviewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organizationId", "ownerUid", "organizationName", "officialDomain", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Protected administrator allowlist document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/accountRegistry/{uid}": {
+      "schema": { "$ref": "#/entities/AccountRegistry" },
+      "description": "Immutable account type binding per authenticated user."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public non-PII individual profile."
+    },
+    "/users/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII and saved events for an individual."
+    },
+    "/organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/OrganizationProfile" },
+      "description": "Public organization profile."
+    },
+    "/organizations/{orgId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/OrganizationPrivateInfo" },
+      "description": "Private contact information for an organization."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/EventItem" },
+      "description": "Published, draft, closed, or removed events."
+    },
+    "/events/{eventId}/roles/{roleId}": {
+      "schema": { "$ref": "#/entities/EventRole" },
+      "description": "Team role openings scoped under their parent event."
+    },
+    "/attendeeRegistrations/{regId}": {
+      "schema": { "$ref": "#/entities/AttendeeRegistration" },
+      "description": "Attendee registrations keyed deterministically by eventId_userId."
+    },
+    "/roleApplications/{appId}": {
+      "schema": { "$ref": "#/entities/RoleApplication" },
+      "description": "Event team role applications keyed deterministically by roleId_applicantUid."
+    },
+    "/invitations/{invId}": {
+      "schema": { "$ref": "#/entities/Invitation" },
+      "description": "Direct organization-to-individual invitations."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Two-participant conversation metadata."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages inside a conversation."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped notifications."
+    },
+    "/eventTeams/{teamId}": {
+      "schema": { "$ref": "#/entities/EventTeam" },
+      "description": "Event team rosters."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportItem" },
+      "description": "Content and user moderation reports."
+    },
+    "/verificationRequests/{reqId}": {
+      "schema": { "$ref": "#/entities/VerificationRequest" },
+      "description": "Organization verification submissions."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Protected administrator records."
+    }
+  }
+}

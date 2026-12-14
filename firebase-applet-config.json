@@ -1,12 +1,10 @@
 {
-  "projectId": "gen-lang-client-0755001105",
-  "appId": "1:425684383795:web:cc3ea0353617d961d28b46",
-  "apiKey": "AIzaSyC-IuVXj3b2dVD8fne88Tx411m3W3GXPEU",
-  "authDomain": "gen-lang-client-0755001105.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-eventbridge-679a43b2-f863-47ff-885e-8fe935075ebe",
-  "storageBucket": "gen-lang-client-0755001105.firebasestorage.app",
-  "messagingSenderId": "425684383795",
-  "measurementId": "",
-  "oAuthClientId": "425684383795-th9q8ne4n3trpfvndk0r499ik8t3tkib.apps.googleusercontent.com",
-  "recaptchaSiteKey": ""
+  "projectId": "eventbridge-39a60",
+  "appId": "1:438646488899:web:aaa8d21116dc6f34ecb9f6",
+  "apiKey": "AIzaSyARyCI4g9t4PQ3SleDI8vBghEcRu3xNTI4",
+  "authDomain": "eventbridge-39a60.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "eventbridge-39a60.firebasestorage.app",
+  "messagingSenderId": "438646488899",
+  "measurementId": "G-86JBE393N9"
 }

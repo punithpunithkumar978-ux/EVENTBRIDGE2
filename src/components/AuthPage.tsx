@@ -34,6 +34,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode, onNavigate }) => {
     if (raw.includes('auth/operation-not-allowed')) {
       return 'Email/Password sign-in is not enabled in Firebase Console yet. Please use "Continue with Google" below (or enable Email/Password under Firebase Console → Authentication → Sign-in method).';
     }
+    if (raw.includes('auth/unauthorized-domain')) {
+      const host = typeof window !== 'undefined' ? window.location.hostname : 'your domain';
+      return `The domain "${host}" is not authorized in Firebase Console yet. Add "${host}" under Firebase Console → Authentication → Settings → Authorized domains.`;
+    }
     if (raw.includes('auth/popup-closed-by-user')) {
       return 'Sign-in popup was closed before completing.';
     }
